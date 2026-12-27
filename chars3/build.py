@@ -79,7 +79,7 @@ def main():
             if not (os.path.exists(img) and os.path.getsize(img) > 8000):
                 t0 = time.time()
                 prims = G.load_scene(path)
-                R.render(prims, img, size=(800, 800), eye_dir=(0.35, 0.25, 1.0), fovy=32, dist_scale=2.35)
+                R.render(prims, img, size=(800, 800), eye_dir=(0.35, 0.22, 1.0), fovy=32, dist_scale=3.1)
                 st['render_s'] = round(time.time() - t0, 1)
             st.update(n=n, key=key, url=it['url'], ok=True)
             st.pop('error', None)

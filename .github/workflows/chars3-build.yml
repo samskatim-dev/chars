@@ -26,6 +26,16 @@ jobs:
           python-version: '3.12'
       - name: Install numpy and pillow
         run: pip install --quiet numpy pillow
+      - name: Drop files not in the manifest
+        run: |
+          cd chars3
+          for f in models/*.glb img/*.jpg; do
+            [ -e "$f" ] || continue
+            n=$(basename "$f" | sed 's/\.[a-z]*$//')
+            grep -q "\"n\": $((10#$n))," manifest.json || rm -f "$f"
+          done
+      - name: Re-render previews fresh
+        run: rm -f chars3/img/*.jpg
       - name: Fetch models and render previews
         run: python3 chars3/build.py
       - name: Build page, data.json, CREDITS

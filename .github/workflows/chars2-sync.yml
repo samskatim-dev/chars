@@ -32,14 +32,21 @@ jobs:
           curl -fsSL "$BASE/chars-README.md" -o chars/README.md
       - name: Download models, three.js libs and preview images
         run: python3 chars2/sync.py
+      - name: Publish the merged gallery at the site root
+        run: |
+          set -e
+          cp chars/index.html index.html
+          cp chars/extras.json extras.json
+          mkdir -p img
+          cp chars/img/*.jpg img/
       - name: Commit downloaded assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add chars2 chars/index.html chars/extras.json chars/README.md chars/img
+          git add chars2 chars index.html extras.json img
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "chars2: viewer page, 9 CC0 characters (#31-39), three.js libs and previews"
+            git commit -m "chars: publish merged gallery (39 cards) at the site root"
             git push
           fi

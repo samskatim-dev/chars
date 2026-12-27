@@ -28,7 +28,7 @@ jobs:
           curl -fsSL "$BASE/CREDITS.md" -o chars2/CREDITS.md
           curl -fsSL "$BASE/chars2-README.md" -o chars2/README.md
           curl -fsSL "$BASE/chars-index.html" -o chars/index.html
-          curl -fsSL "$BASE/chars-extras.json" -o chars/extras.json
+          curl -fsSL "$BASE/chars-extras-v2.json" -o chars/extras.json
           curl -fsSL "$BASE/chars-README.md" -o chars/README.md
       - name: Download models, three.js libs and preview images
         run: python3 chars2/sync.py

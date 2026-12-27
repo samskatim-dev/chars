@@ -1,4 +1,4 @@
-# CREDITS — /chars3/ (12 شخصية)
+# CREDITS — /chars3/ (8 شخصية)
 
 كل الشخصيات مرخّصة للاستخدام التجاري. CC BY 4.0 لازم ذكر المؤلف، CC0 بلا ذكر.
 
@@ -12,10 +12,6 @@
 | 45 | Cartoon Painter | vinish.dev | CC BY 4.0 | https://vinish.dev/free-3d-models/cartoon-people | 59,748 | 3 | 1.8 MB |
 | 46 | Cartoon Cyclops | vinish.dev | CC BY 4.0 | https://vinish.dev/free-3d-models/monsters | 73,371 | 6 | 3.55 MB |
 | 47 | Cartoon Yeti | vinish.dev | CC BY 4.0 | https://vinish.dev/free-3d-models/monsters | 124,895 | 6 | 6.72 MB |
-| 48 | SousChef (Gobkit) | Gobkit | CC0 1.0 | https://gobkit.com/freebies | 2,746 | 7 | 0.51 MB |
-| 49 | Cartoon Girl in Hijab (Mint) | Mint | CC0 1.0 | https://mint.gg/free-3d-models/cartoon-girl-in-hijab | 19,024 | 0 | 1.43 MB |
-| 50 | Man in Hoodie | vinish.dev | CC BY 4.0 | https://vinish.dev/free-3d-models/casual-people | 16,328 | 3 | 1.2 MB |
-| 51 | Extinguisher Operator (Gobkit) | Gobkit | CC0 1.0 | https://gobkit.com/freebies | 5,458 | 7 | 0.8 MB |
 
 ## سطر الذكر (CC BY 4.0)
 
@@ -27,7 +23,6 @@
 - "Cartoon Painter" by vinish.dev (https://vinish.dev/free-3d-models/cartoon-people), CC BY 4.0
 - "Cartoon Cyclops" by vinish.dev (https://vinish.dev/free-3d-models/monsters), CC BY 4.0
 - "Cartoon Yeti" by vinish.dev (https://vinish.dev/free-3d-models/monsters), CC BY 4.0
-- "Man in Hoodie" by vinish.dev (https://vinish.dev/free-3d-models/casual-people), CC BY 4.0
 
 ## روابط التنزيل المباشرة (بلا تسجيل دخول)
 
@@ -39,10 +34,6 @@
 - 45 Cartoon Painter: https://vinish-models.pages.dev/cartoon-people/painter.glb
 - 46 Cartoon Cyclops: https://vinish-models.pages.dev/monsters/cyclops.glb
 - 47 Cartoon Yeti: https://vinish-models.pages.dev/monsters/yeti.glb
-- 48 SousChef (Gobkit): https://gobkit.com/freebies/human021/SousChef.glb
-- 49 Cartoon Girl in Hijab (Mint): https://mint.gg/free-3d-models/download/cartoon-girl-in-hijab.glb
-- 50 Man in Hoodie: https://vinish-models.pages.dev/casual-people/man-in-hoodie.glb
-- 51 Extinguisher Operator (Gobkit): https://gobkit.com/freebies/human007/ExtinguisherOperator.glb
 
 ## الأنيميشنات
 
@@ -54,7 +45,3 @@
 - 45 Cartoon Painter: Idle, Walk, Run
 - 46 Cartoon Cyclops: Idle, Walk, Run, Attack, Roar, Die
 - 47 Cartoon Yeti: Idle, Walk, Run, Attack, Roar, Die
-- 48 SousChef (Gobkit): Attack, Death, Hit, Idle, Run, Walk, Special
-- 49 Cartoon Girl in Hijab (Mint): 
-- 50 Man in Hoodie: Idle, Walk, Run
-- 51 Extinguisher Operator (Gobkit): Attack, Death, Hit, Idle, Run, Walk, Special

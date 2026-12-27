@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار حركة ٩ شخصيات CC0 — فيديوهات ٥ ثوانٍ</title>
+<style>
+:root{--bg:#0e1218;--card:#181f2b;--line:#273244;--fg:#eef2f8;--mut:#9aa7b8;--gold:#f2c14e;--green:#5fd695;--blue:#79b8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 14px 56px}
+h1{font-size:24px;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 18px}
+.hero video{width:100%;max-height:70vh;border-radius:10px;background:#000;display:block}
+.hero .cap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;background:#000;display:block}
+.card h2{font-size:15px;margin:0;font-weight:700}
+.card small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.links{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+a{color:var(--blue)}
+.tag{font-size:12px;border-radius:7px;padding:2px 8px;background:#202b3b;color:#c7d2e2;border:1px solid var(--line)}
+.tag.green{color:var(--green);border-color:#2c5a41}
+footer{color:var(--mut);font-size:13px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}}
+@media (max-width:460px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>اختبار حركة ٩ شخصيات CC0</h1>
+  <p class="sub">كل شخصية ٥ ثوانٍ: تلويح + نطة بالأنيميشن الحقيقية تبعها. ٩ مجسمات مرخّصة CC0 (#31–39).</p>
+
+  <div class="hero">
+    <video controls playsinline preload="metadata" poster="https://github.com/samskatim-dev/chars/releases/download/chars2-test-v1/sheet_test.jpg">
+      <source src="https://github.com/samskatim-dev/chars/releases/download/chars2-test-v1/all9_test_45s.mp4" type="video/mp4">
+    </video>
+    <div class="cap">
+      <b>الكل مع بعض — ٤٥ ثانية</b>
+      <span class="links">
+        <a href="https://github.com/samskatim-dev/chars/releases/download/chars2-test-v1/all9_test_45s.mp4" download>تنزيل الفيديو</a>
+        <a href="https://github.com/samskatim-dev/chars/releases/download/chars2-test-v1/sheet_test.jpg" target="_blank" rel="noopener">الشيت (٣×٣)</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    الصفحة الحيّة للمجسمات: <a href="/chars/chars2/">/chars2/</a> · المعرض القديم: <a href="/chars/">/chars/</a><br>
+    الفيديوهات والمعاينات على GitHub release <code>chars2-test-v1</code>.
+  </footer>
+</div>
+<script>
+const BASE = 'https://github.com/samskatim-dev/chars/releases/download/chars2-test-v1/';
+const CHARS = [
+  [31, 'KayKit Knight', 'فارس KayKit'],
+  [32, 'KayKit Mage', 'ساحر KayKit'],
+  [33, 'KayKit Rogue', 'رامية KayKit'],
+  [34, 'KayKit Barbarian', 'محارب KayKit'],
+  [35, 'Kenney Female A', 'بنت Kenney'],
+  [36, 'RobotExpressive', 'روبوت RobotExpressive'],
+  [37, 'Quaternius Animated Knight', 'فارس Quaternius'],
+  [38, 'Quaternius Lis', 'بنت Quaternius Lis'],
+  [39, 'Quaternius Sam', 'شاب Quaternius Sam'],
+];
+const g = document.getElementById('grid');
+for (const [n, en, ar] of CHARS) {
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = `<h2>#${n} ${ar}<small>${en}</small></h2>
+    <video controls playsinline preload="none" poster="${BASE}${n}_poster.png">
+      <source src="${BASE}${n}.mp4" type="video/mp4">
+    </video>
+    <div class="links">
+      <a href="${BASE}${n}.mp4" download>تنزيل</a>
+      <a href="${BASE}${n}_poster.png" target="_blank" rel="noopener">الصورة</a>
+    </div>`;
+  g.appendChild(d);
+}
+// تشغيل واحد بس: وقّف الباقي لما يبلش واحد
+const vids = () => [...document.querySelectorAll('video')];
+document.addEventListener('play', e => {
+  if (e.target.tagName !== 'VIDEO') return;
+  for (const v of vids()) if (v !== e.target && !v.paused) v.pause();
+}, true);
+</script>
+</body>
+</html>

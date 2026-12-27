@@ -59,6 +59,8 @@ def stats(path):
 
 def main():
     man = json.load(open(os.path.join(HERE, 'manifest.json'), encoding='utf-8'))
+    os.makedirs(os.path.join(HERE, 'models'), exist_ok=True)
+    os.makedirs(os.path.join(HERE, 'img'), exist_ok=True)
     sp = os.path.join(HERE, 'stats.json')
     out = {}
     if os.path.exists(sp):

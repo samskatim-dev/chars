@@ -1,0 +1,40 @@
+name: chars3-build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/chars3-build.yml
+      - chars3/manifest.json
+      - chars3/build.py
+      - chars3/glb_tools.py
+      - chars3/render.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy and pillow
+        run: pip install --quiet numpy pillow
+      - name: Fetch models and render previews
+        run: python3 chars3/build.py
+      - name: Commit models, previews and stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chars3/models chars3/img chars3/stats.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chars3: fetch models and render previews"
+            git push
+          fi

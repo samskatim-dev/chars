@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-27",
+  "note": "Download manifest for /chars2/ — run by .github/workflows/chars2-sync.yml (sync.py) which fetches each file into the repo.",
+  "libs": {
+    "lib/three.min.js": "https://unpkg.com/three@0.147.0/build/three.min.js",
+    "lib/GLTFLoader.js": "https://unpkg.com/three@0.147.0/examples/js/loaders/GLTFLoader.js",
+    "lib/OrbitControls.js": "https://unpkg.com/three@0.147.0/examples/js/controls/OrbitControls.js"
+  },
+  "models": {
+    "models/31.glb": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+    "models/32.glb": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+    "models/33.glb": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+    "models/34.glb": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+    "models/35.glb": "https://app.cinevva.com/guides/character-workflow/character-female-a-complete.glb",
+    "models/36.glb": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
+    "models/37.glb": "https://screenrove.com/assets/files/quaternius-animated-knight/knight-character-animated-knight-quaternius.glb",
+    "models/38.glb": "https://cdn.cinevva.com/assets/packs/quaternius/zombie-apocalypse-kit/Characters_Lis.glb",
+    "models/39.glb": "https://cdn.cinevva.com/assets/packs/quaternius/zombie-apocalypse-kit/Characters_Sam.glb"
+  },
+  "imgs": {
+    "31.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/31.jpg",
+    "32.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/32.jpg",
+    "33.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/33.jpg",
+    "34.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/34.jpg",
+    "35.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/35.jpg",
+    "36.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/36.jpg",
+    "37.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/37.jpg",
+    "38.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/38.jpg",
+    "39.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/39.jpg",
+    "sheet.jpg": "https://github.com/samskatim-dev/chars/releases/download/chars2-v1/sheet.jpg"
+  }
+}

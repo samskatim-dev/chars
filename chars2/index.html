@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة مجسمات 3D — شخصيات كرتونية جاهزة</title>
+<style>
+:root{--bg:#0e1218;--card:#181f2b;--line:#273244;--fg:#eef2f8;--mut:#9aa7b8;--gold:#f2c14e;--green:#5fd695;--blue:#79b8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 14px 56px}
+h1{font-size:26px;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:right;color:var(--fg);display:flex;gap:8px;align-items:center}
+.pick img{width:52px;height:52px;border-radius:9px;object-fit:cover;background:#0b0f15;flex:0 0 auto}
+.pick b{display:block;font-size:14px;line-height:1.25}
+.pick small{display:block;color:var(--mut);font-size:12px}
+.pick.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#1c2333}
+.stage{position:relative;background:#141a26;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:62vh;min-height:340px;max-height:640px}
+.stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:10px;right:10px;background:#000a;border:1px solid #ffffff1a;border-radius:10px;padding:6px 10px;font-size:13px;max-width:78%}
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mut);font-size:15px;pointer-events:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.controls label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+select,button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:#1d2634;color:var(--fg);padding:8px 12px}
+button{cursor:pointer}
+button.on{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:700}
+#status{font-size:13px;color:var(--mut)}
+.info{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.info .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;border-radius:7px;padding:2px 8px;background:#202b3b;color:#c7d2e2;border:1px solid var(--line)}
+.tag.lic{color:var(--green);border-color:#2c5a41}
+.info a{color:var(--blue)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14px;color:#d5deec}
+.box b{color:var(--fg)}
+.box ul{margin:6px 0 0;padding-inline-start:18px}
+footer{color:var(--mut);font-size:13px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--blue)}
+@media (max-width:560px){h1{font-size:21px}.stage{height:56vh;min-height:300px}.pick b{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>معاينة مجسمات 3D — شخصيات كرتونية جاهزة</h1>
+  <p class="sub">٩ مجسمات مرخّصة CC0 (استخدام تجاري بلا ذكر) تُحمَّل مباشرة من دون تسجيل دخول — اضغط على أي شخصية وشوفها تتحرك بالأنيميشن الحقيقية.</p>
+
+  <div class="picker" id="picker"></div>
+
+  <div class="stage">
+    <canvas id="c"></canvas>
+    <div class="hud" id="hud">…</div>
+    <div class="msg" id="msg">اختر شخصية من فوق</div>
+  </div>
+
+  <div class="controls">
+    <label>الأنيميشن <select id="animSel"></select></label>
+    <button id="playBtn">إيقاف</button>
+    <button id="rotBtn">دوران تلقائي</button>
+    <button id="resetBtn">إعادة الكاميرا</button>
+    <span id="status"></span>
+  </div>
+
+  <div class="info" id="info"></div>
+
+  <div class="box">
+    <b>المصادر</b>
+    <ul>
+      <li><b>KayKit — Adventurers</b> (Knight / Mage / Rogue / Barbarian): Kay Lousberg — CC0 — <a href="https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0" target="_blank" rel="noopener">GitHub</a></li>
+      <li><b>Character Female A</b>: Kenney (Mini Characters) — CC0 — نسخة بخامة مدمجة من <a href="https://app.cinevva.com/game-assets/free-3d-character-models" target="_blank" rel="noopener">Cinevva</a></li>
+      <li><b>RobotExpressive</b>: Tomás Laulhé (تعديل Don McCurdy) — CC0 — من أمثلة <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive" target="_blank" rel="noopener">three.js</a></li>
+      <li><b>Animated Knight</b>: Quaternius — CC0 — <a href="https://quaternius.com/packs/knightcharacter.html" target="_blank" rel="noopener">quaternius.com</a></li>
+      <li><b>Characters Lis / Sam</b>: Quaternius (Zombie Apocalypse kit) — CC0 — من <a href="https://app.cinevva.com/game-assets/free-3d-character-models" target="_blank" rel="noopener">Cinevva</a></li>
+    </ul>
+  </div>
+
+  <footer>الصور المصغّرة رندر برمجي من نفس ملفات الـGLB. الصفحة تعمل بلا سيرفر — three.js مرفوع معها. تحديث: ٢٧/١٢/٢٠٢٦.</footer>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+var MODELS = [
+  {n:31, file:'models/31.glb', img:'img/31.jpg', title:'KayKit Knight — الفارس', ar:'فارس بدرع وخوذة وسيف ودرع', author:'Kay Lousberg (KayKit)', lic:'CC0 1.0', tris:6952, anims:76, size:'3.5 MB', pref:['Idle','1H_Melee_Idle','Walking_A','Cheer'], src:'https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0'},
+  {n:32, file:'models/32.glb', img:'img/32.jpg', title:'KayKit Mage — الساحر', ar:'ساحر بقبعة بنفسجية وعصا وكتاب', author:'Kay Lousberg (KayKit)', lic:'CC0 1.0', tris:5683, anims:76, size:'3.4 MB', pref:['Idle','Spellcasting','Spellcast_Long','Walking_A'], src:'https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0'},
+  {n:33, file:'models/33.glb', img:'img/33.jpg', title:'KayKit Rogue — الرامية', ar:'فتاة كرتونية بسترة خضرا وقوس', author:'Kay Lousberg (KayKit)', lic:'CC0 1.0', tris:6377, anims:76, size:'3.4 MB', pref:['Idle','1H_Ranged_Aiming','Walking_A'], src:'https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0'},
+  {n:34, file:'models/34.glb', img:'img/34.jpg', title:'KayKit Barbarian — المحارب', ar:'محارب بلحية وقبعة دب وفأس', author:'Kay Lousberg (KayKit)', lic:'CC0 1.0', tris:6543, anims:76, size:'3.4 MB', pref:['Idle','2H_Melee_Idle','Cheer'], src:'https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0'},
+  {n:35, file:'models/35.glb', img:'img/35.jpg', title:'Kenney — Character Female A', ar:'بنت كرتونية صغيرة بهودي بنفسجي وسيف', author:'Kenney', lic:'CC0 1.0', tris:876, anims:32, size:'0.27 MB', pref:['idle','walk','emote-yes','sprint'], src:'https://app.cinevva.com/game-assets/free-3d-character-models'},
+  {n:36, file:'models/36.glb', img:'img/36.jpg', title:'RobotExpressive — الروبوت', ar:'روبوت برتقالي بعيون كبيرة و١٤ أنيميشن', author:'Tomás Laulhé / Don McCurdy', lic:'CC0 1.0', tris:3237, anims:14, size:'0.44 MB', pref:['Idle','Walking','Dance','Wave','ThumbsUp'], src:'https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive'},
+  {n:37, file:'models/37.glb', img:'img/37.jpg', title:'Quaternius — Animated Knight', ar:'فارس Low-Poly بقلنسوة، ١٢ أنيميشن', author:'Quaternius', lic:'CC0 1.0', tris:956, anims:12, size:'0.24 MB', pref:['Idle','Idle_swordRight','Walking','Run'], src:'https://quaternius.com/packs/knightcharacter.html'},
+  {n:38, file:'models/38.glb', img:'img/38.jpg', title:'Quaternius — Characters Lis', ar:'بنت كرتونية بشعر أصفر وترسانة سلاح، ٢٠ أنيميشن', author:'Quaternius', lic:'CC0 1.0', tris:25855, anims:20, size:'1.4 MB', pref:['Idle','Idle_Gun','Walk','Run'], src:'https://app.cinevva.com/game-assets/free-3d-character-models'},
+  {n:39, file:'models/39.glb', img:'img/39.jpg', title:'Quaternius — Characters Sam', ar:'شاب كرتوني بقبعة صفرا وترسانة سلاح، ٢٠ أنيميشن', author:'Quaternius', lic:'CC0 1.0', tris:28105, anims:20, size:'1.4 MB', pref:['Idle','Idle_Gun','Walk','Run'], src:'https://app.cinevva.com/game-assets/free-3d-character-models'}
+];
+
+var canvas = document.getElementById('c');
+var msgEl = document.getElementById('msg');
+var hudEl = document.getElementById('hud');
+var infoEl = document.getElementById('info');
+var statusEl = document.getElementById('status');
+var animSel = document.getElementById('animSel');
+var playBtn = document.getElementById('playBtn');
+var rotBtn = document.getElementById('rotBtn');
+var resetBtn = document.getElementById('resetBtn');
+var pickerEl = document.getElementById('picker');
+
+var renderer, scene, camera, controls, mixer, clock, modelRoot, current = -1;
+var playing = true, homePos = null, homeTarget = null, CLIPS = [];
+
+function boot(){
+  renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x141a26);
+
+  camera = new THREE.PerspectiveCamera(36, 1, 0.01, 200);
+
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.autoRotateSpeed = 1.6;
+  controls.minDistance = 0.3;
+  controls.maxDistance = 14;
+
+  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x2a2f3a, 0.85));
+
+  var key = new THREE.DirectionalLight(0xfff2dd, 2.2);
+  key.position.set(2.2, 4.2, 3.2);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.near = 0.5;
+  key.shadow.camera.far = 20;
+  key.shadow.camera.left = -3; key.shadow.camera.right = 3;
+  key.shadow.camera.top = 4; key.shadow.camera.bottom = -1;
+  key.shadow.bias = -0.0005;
+  scene.add(key);
+
+  var rim = new THREE.DirectionalLight(0x8fb4ff, 0.7);
+  rim.position.set(-3, 2.2, -2.5);
+  scene.add(rim);
+
+  var floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity: 0.38}));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+  var grid = new THREE.GridHelper(30, 60, 0x33405a, 0x1f2838);
+  grid.position.y = 0.001;
+  scene.add(grid);
+
+  clock = new THREE.Clock();
+  onResize();
+  window.addEventListener('resize', onResize);
+  animate();
+  buildPicker();
+  load(0);
+}
+
+function onResize(){
+  var r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(1, r.height);
+  camera.updateProjectionMatrix();
+}
+
+function buildPicker(){
+  pickerEl.innerHTML = '';
+  MODELS.forEach(function(m, i){
+    var b = document.createElement('button');
+    b.className = 'pick';
+    b.innerHTML = '<img loading="lazy" src="' + m.img + '" alt=""><span><b>' + m.title + '</b><small>' + m.ar + '</small></span>';
+    b.onclick = function(){ load(i); };
+    pickerEl.appendChild(b);
+  });
+}
+
+function markPicker(i){
+  var els = pickerEl.querySelectorAll('.pick');
+  for (var j = 0; j < els.length; j++) els[j].classList.toggle('on', j === i);
+}
+
+function infoHtml(m){
+  return '<b>' + m.title + '</b> — ' + m.ar + '<div class="row">'
+    + '<span class="tag lic">' + m.lic + '</span>'
+    + '<span class="tag">' + m.tris.toLocaleString('en-US') + ' مثلث</span>'
+    + '<span class="tag">' + m.anims + ' أنيميشن</span>'
+    + '<span class="tag">' + m.size + '</span>'
+    + '<span class="tag">' + m.author + '</span></div>'
+    + '<div style="margin-top:8px"><a href="' + m.src + '" target="_blank" rel="noopener">المصدر والترخيص</a> · <a href="' + m.file + '" target="_blank" rel="noopener">تنزيل الـGLB</a></div>';
+}
+
+function playClip(idx){
+  if (!mixer) return;
+  var clip = CLIPS[parseInt(idx, 10)];
+  if (!clip) return;
+  mixer.stopAllAction();
+  var a = mixer.clipAction(clip);
+  a.reset();
+  a.play();
+  mixer.timeScale = playing ? 1 : 0;
+}
+
+function load(i){
+  var m = MODELS[i];
+  markPicker(i);
+  current = i;
+  if (mixer){ mixer.stopAllAction(); mixer = null; }
+  if (modelRoot){ scene.remove(modelRoot); modelRoot = null; }
+  CLIPS = [];
+  animSel.innerHTML = '';
+  msgEl.style.display = 'flex';
+  msgEl.textContent = 'عم حمّل: ' + m.title + ' …';
+  hudEl.textContent = m.title;
+  infoEl.innerHTML = infoHtml(m);
+  statusEl.textContent = '';
+
+  new THREE.GLTFLoader().load(m.file, function(gltf){
+    if (current !== i) return;
+    modelRoot = gltf.scene;
+    modelRoot.traverse(function(o){
+      if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
+    });
+    scene.add(modelRoot);
+
+    var box = new THREE.Box3().setFromObject(modelRoot);
+    var size = new THREE.Vector3(); box.getSize(size);
+    var h = Math.max(size.y, 0.01);
+    modelRoot.position.x -= (box.min.x + box.max.x) / 2;
+    modelRoot.position.z -= (box.min.z + box.max.z) / 2;
+    modelRoot.position.y -= box.min.y;
+    var box2 = new THREE.Box3().setFromObject(modelRoot);
+    var cy = (box2.min.y + box2.max.y) / 2;
+    var dist = Math.max(h, size.x * 0.5) * 2.05;
+    homeTarget = new THREE.Vector3(0, cy, 0);
+    homePos = new THREE.Vector3(dist * 0.22, cy + h * 0.09, dist);
+    camera.position.copy(homePos);
+    controls.target.copy(homeTarget);
+    controls.update();
+
+    mixer = new THREE.AnimationMixer(modelRoot);
+    CLIPS = gltf.animations || [];
+    CLIPS.forEach(function(c, ci){
+      var o = document.createElement('option');
+      o.value = String(ci);
+      o.textContent = c.name + ' (' + c.duration.toFixed(1) + 'ث)';
+      animSel.appendChild(o);
+    });
+    if (CLIPS.length){
+      var pick = 0;
+      for (var w = 0; w < m.pref.length; w++){
+        var want = m.pref[w];
+        var f = -1;
+        for (var k = 0; k < CLIPS.length; k++){
+          if (CLIPS[k].name === want || CLIPS[k].name.slice(-(want.length + 1)) === '|' + want){ f = k; break; }
+        }
+        if (f >= 0){ pick = f; break; }
+      }
+      animSel.value = String(pick);
+      playClip(pick);
+      statusEl.textContent = CLIPS.length + ' أنيميشن';
+    } else {
+      statusEl.textContent = 'بلا أنيميشن';
+    }
+    msgEl.style.display = 'none';
+  }, function(ev){
+    if (ev && ev.total) msgEl.textContent = 'عم حمّل: ' + Math.round(ev.loaded / ev.total * 100) + '%';
+  }, function(err){
+    if (current !== i) return;
+    console.error(err);
+    msgEl.style.display = 'flex';
+    msgEl.textContent = 'ما تحمّل الملف: ' + m.file;
+    statusEl.textContent = 'فشل التحميل';
+  });
+}
+
+animSel.addEventListener('change', function(){ playClip(animSel.value); });
+
+playBtn.onclick = function(){
+  playing = !playing;
+  playBtn.classList.toggle('on', !playing);
+  playBtn.textContent = playing ? 'إيقاف' : 'تشغيل';
+  if (mixer) mixer.timeScale = playing ? 1 : 0;
+};
+rotBtn.onclick = function(){
+  controls.autoRotate = !controls.autoRotate;
+  rotBtn.classList.toggle('on', controls.autoRotate);
+};
+resetBtn.onclick = function(){
+  if (homePos){ camera.position.copy(homePos); controls.target.copy(homeTarget); controls.update(); }
+};
+
+function animate(){
+  requestAnimationFrame(animate);
+  var dt = clock.getDelta();
+  if (mixer) mixer.update(dt);
+  if (controls) controls.update();
+  if (renderer) renderer.render(scene, camera);
+}
+
+boot();
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ on:
       - .github/workflows/chars3-build.yml
       - chars3/manifest.json
       - chars3/build.py
+      - chars3/make_page.py
       - chars3/glb_tools.py
       - chars3/render.py
   workflow_dispatch:
@@ -27,14 +28,20 @@ jobs:
         run: pip install --quiet numpy pillow
       - name: Fetch models and render previews
         run: python3 chars3/build.py
-      - name: Commit models, previews and stats
+      - name: Build page, data.json, CREDITS
+        run: python3 chars3/make_page.py
+      - name: Sheet from release (when present)
+        run: |
+          rm -f /tmp/sheet.jpg
+          if curl -fsSL "https://github.com/samskatim-dev/chars/releases/download/chars3-v1/sheet.jpg" -o /tmp/sheet.jpg; then cp /tmp/sheet.jpg chars3/sheet.jpg; echo "sheet ok"; else echo "no sheet yet"; fi
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add chars3/models chars3/img chars3/stats.json
+          git add -A chars3
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "chars3: fetch models and render previews"
+            git commit -m "chars3: models, previews, page and credits"
             git push
           fi

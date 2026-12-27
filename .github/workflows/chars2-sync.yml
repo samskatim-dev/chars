@@ -1,0 +1,45 @@
+name: chars2-sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/chars2-sync.yml
+      - chars2/assets.json
+      - chars2/sync.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch page files from the chars2-v1 release
+        run: |
+          set -e
+          BASE=https://github.com/samskatim-dev/chars/releases/download/chars2-v1
+          mkdir -p chars2/lib chars2/models chars2/img chars/img
+          curl -fsSL "$BASE/index.html" -o chars2/index.html
+          curl -fsSL "$BASE/assets.json" -o chars2/assets.json
+          curl -fsSL "$BASE/sync.py" -o chars2/sync.py
+          curl -fsSL "$BASE/CREDITS.md" -o chars2/CREDITS.md
+          curl -fsSL "$BASE/chars2-README.md" -o chars2/README.md
+          curl -fsSL "$BASE/chars-index.html" -o chars/index.html
+          curl -fsSL "$BASE/chars-extras.json" -o chars/extras.json
+          curl -fsSL "$BASE/chars-README.md" -o chars/README.md
+      - name: Download models, three.js libs and preview images
+        run: python3 chars2/sync.py
+      - name: Commit downloaded assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chars2 chars/index.html chars/extras.json chars/README.md chars/img
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chars2: viewer page, 9 CC0 characters (#31-39), three.js libs and previews"
+            git push
+          fi

@@ -1,2 +1,10 @@
-# chars
-3D character models shortlist for YouTube channel — gallery
+# مرشّحات مجسمات 3D لقناة يوتيوب (٢٧/١٢/٢٠٢٦)
+
+٢٠ مجسم شخصية من Sketchfab، كلّهن Downloadable ومجاني للاستخدام التجاري (CC BY 4.0 أو Sketchfab Free Standard).
+استُثنيت رخص NC وفان-آرت الماركات.
+
+- `index.html` — المعرض (فلترة بالأصناف + صور + رخص + عدد المثلثات + رابط Sketchfab)
+- `data.json` — نف�� البيانات
+- `sheet.png` (بمجلد المستخدم `chars/`) — شيت صور 20 بطاقة
+
+المصدر: Sketchfab API v3 — ٢٧ كانون الأول ٢٠٢٦.

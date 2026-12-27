@@ -1,0 +1,240 @@
+{
+ "40": {
+  "tris": 53840,
+  "verts": 30289,
+  "anims": 3,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 1.64,
+  "copyright": "\"Mayor\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 2.5,
+  "n": 40,
+  "key": "mayor",
+  "url": "https://vinish-models.pages.dev/cartoon-people/mayor.glb",
+  "ok": true
+ },
+ "41": {
+  "tris": 62496,
+  "verts": 35738,
+  "anims": 3,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 1.92,
+  "copyright": "\"Chef\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 2.8,
+  "n": 41,
+  "key": "chef",
+  "url": "https://vinish-models.pages.dev/cartoon-people/chef.glb",
+  "ok": true
+ },
+ "42": {
+  "tris": 62156,
+  "verts": 34740,
+  "anims": 3,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 1.88,
+  "copyright": "\"Grandma\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 2.8,
+  "n": 42,
+  "key": "grandma",
+  "url": "https://vinish-models.pages.dev/cartoon-people/grandma.glb",
+  "ok": true
+ },
+ "43": {
+  "tris": 56456,
+  "verts": 33867,
+  "anims": 3,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 1.81,
+  "copyright": "\"Schoolgirl\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 2.5,
+  "n": 43,
+  "key": "schoolgirl",
+  "url": "https://vinish-models.pages.dev/cartoon-people/schoolgirl.glb",
+  "ok": true
+ },
+ "44": {
+  "tris": 55328,
+  "verts": 32808,
+  "anims": 3,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 1.76,
+  "copyright": "\"Doctor\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 2.5,
+  "n": 44,
+  "key": "doctor",
+  "url": "https://vinish-models.pages.dev/cartoon-people/doctor.glb",
+  "ok": true
+ },
+ "45": {
+  "tris": 59748,
+  "verts": 33214,
+  "anims": 3,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 1.8,
+  "copyright": "\"Painter\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 2.7,
+  "n": 45,
+  "key": "painter",
+  "url": "https://vinish-models.pages.dev/cartoon-people/painter.glb",
+  "ok": true
+ },
+ "46": {
+  "tris": 73371,
+  "verts": 53273,
+  "anims": 6,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run",
+   "Attack",
+   "Roar",
+   "Die"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 3.55,
+  "copyright": "\"Cyclops\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 4.6,
+  "n": 46,
+  "key": "cyclops",
+  "url": "https://vinish-models.pages.dev/monsters/cyclops.glb",
+  "ok": true
+ },
+ "47": {
+  "tris": 124895,
+  "verts": 100803,
+  "anims": 6,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run",
+   "Attack",
+   "Roar",
+   "Die"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 6.72,
+  "copyright": "\"Yeti\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 7.5,
+  "n": 47,
+  "key": "yeti",
+  "url": "https://vinish-models.pages.dev/monsters/yeti.glb",
+  "ok": true
+ },
+ "48": {
+  "tris": 2746,
+  "verts": 6698,
+  "anims": 7,
+  "anim_names": [
+   "Attack",
+   "Death",
+   "Hit",
+   "Idle",
+   "Run",
+   "Walk",
+   "Special"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 0.51,
+  "copyright": "CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
+  "render_s": 0.4,
+  "n": 48,
+  "key": "souschef",
+  "url": "https://gobkit.com/freebies/human021/SousChef.glb",
+  "ok": true
+ },
+ "49": {
+  "tris": 19024,
+  "verts": 12641,
+  "anims": 0,
+  "anim_names": [],
+  "skins": 0,
+  "meshes": 1,
+  "size_mb": 1.43,
+  "copyright": null,
+  "render_s": 1.5,
+  "n": 49,
+  "key": "hijab-girl",
+  "url": "https://mint.gg/free-3d-models/download/cartoon-girl-in-hijab.glb",
+  "ok": true
+ },
+ "50": {
+  "tris": 16328,
+  "verts": 15441,
+  "anims": 3,
+  "anim_names": [
+   "Idle",
+   "Walk",
+   "Run"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 1.2,
+  "copyright": "\"Man in Hoodie\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "render_s": 0.8,
+  "n": 50,
+  "key": "hoodie",
+  "url": "https://vinish-models.pages.dev/casual-people/man-in-hoodie.glb",
+  "ok": true
+ },
+ "51": {
+  "tris": 5458,
+  "verts": 12087,
+  "anims": 7,
+  "anim_names": [
+   "Attack",
+   "Death",
+   "Hit",
+   "Idle",
+   "Run",
+   "Walk",
+   "Special"
+  ],
+  "skins": 1,
+  "meshes": 1,
+  "size_mb": 0.8,
+  "copyright": "CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
+  "render_s": 0.5,
+  "n": 51,
+  "key": "extinguisher",
+  "url": "https://gobkit.com/freebies/human007/ExtinguisherOperator.glb",
+  "ok": true
+ }
+}

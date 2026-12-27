@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>معرض /chars3/ — شخصيات كرتونية 3D من منصّات بديلة</title>
+<style>
+:root{--bg:#0e1218;--card:#181f2b;--line:#273244;--fg:#eef2f8;--mut:#9aa7b8;--gold:#f2c14e;--green:#5fd695;--blue:#79b8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:27px;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14px;color:#d5deec}
+.box b{color:var(--fg)}
+.box ul{margin:6px 0 0;padding-inline-start:18px}
+.box li{margin:3px 0}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:right;color:var(--fg);display:flex;gap:8px;align-items:center}
+.pick img{width:52px;height:52px;border-radius:9px;object-fit:cover;background:#0b0f15;flex:0 0 auto}
+.pick b{display:block;font-size:13px;line-height:1.25}
+.pick small{display:block;color:var(--mut);font-size:12px}
+.pick.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#1c2333}
+.stage{position:relative;background:#141a26;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:62vh;min-height:340px;max-height:640px}
+.stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:10px;right:10px;background:#000a;border:1px solid #ffffff1a;border-radius:10px;padding:6px 10px;font-size:13px;max-width:78%}
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mut);font-size:15px;pointer-events:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.controls label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+select,button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:#1d2634;color:var(--fg);padding:8px 12px}
+button{cursor:pointer}
+button.on{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:700}
+#status{font-size:13px;color:var(--mut)}
+.info{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.info .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;border-radius:7px;padding:2px 8px;background:#202b3b;color:#c7d2e2;border:1px solid var(--line)}
+.tag.lic{color:var(--green);border-color:#2c5a41}
+.info a{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:1/1;background:#0b0f15}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;top:8px;right:8px;background:#000c;border-radius:8px;padding:2px 9px;font-weight:800;color:var(--gold);font-size:14px}
+.pickbadge{position:absolute;top:8px;left:8px;background:#143d2a;color:var(--green);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:800}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.title{font-size:16px;font-weight:800;line-height:1.25}
+.ar{color:#cfd8e6;font-size:13px}
+.byline{color:var(--mut);font-size:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.note{color:var(--mut);font-size:13px;margin:2px 0 0}
+.open{display:inline-block;text-align:center;background:var(--gold);color:#1a1400;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:10px;margin-top:6px}
+.open.alt{background:#24466b;color:#dbeaff}
+footer{color:var(--mut);font-size:13px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--blue)}
+@media (max-width:560px){h1{font-size:21px}.stage{height:54vh;min-height:300px}}
+</style>
+</head>
+<body>
+<div class='wrap'>
+  <h1>معرض /chars3/ — ٨ شخصيات كرتونية من منصّات بديلة (مو Sketchfab)</h1>
+  <p class='sub'>12 شخصية مرخّصة للاستخدام التجاري (CC BY 4.0 / CC0)، تنزيل مباشر بلا تسجيل دخول — اضغط على أي شخصية وشوفها تتحرك بالأنيميشن الحقيقية. الصور رندر برمجي من نفس ملفات الـGLB.</p>
+
+  <div class='picker' id='picker'></div>
+
+  <div class='stage'>
+    <canvas id='c'></canvas>
+    <div class='hud' id='hud'>…</div>
+    <div class='msg' id='msg'>اختر شخصية</div>
+  </div>
+
+  <div class='controls'>
+    <label>الأنيميشن <select id='animSel'></select></label>
+    <button id='playBtn'>إيقاف</button>
+    <button id='rotBtn'>دوران تلقائي</button>
+    <button id='resetBtn'>إعادة الكاميرا</button>
+    <span id='status'></span>
+  </div>
+
+  <div class='info' id='info'></div>
+
+  <div class='box'>
+    <b>أفضل اختياراتي</b> (نفس أسلوب الكرتون الكبير): <div class='pick'><b>#40 Cartoon Mayor</b><small>عمدة كرتوني بقبعة سوداء طويلة وسترة خمرية وربطة عنق ومحفظة ذهبية</small></div><div class='pick'><b>#41 Cartoon Chef</b><small>شيف كرتوني بقبعة بيضاء ومنشفة حمرا ومغرفة خشب</small></div><div class='pick'><b>#43 Cartoon Schoolgirl</b><small>بنت مدرسة كرتونية بضفيرتين ولباس أصفر وتنورة كحلية وحقيبة</small></div><div class='pick'><b>#46 Cartoon Cyclops</b><small>سايكلوب — وحش بعين واحدة وقرن وعصا مسننة وتنورة فرو</small></div>
+  </div>
+
+  <div class='grid' id='grid'></div>
+
+  <div class='box'>
+    <b>المصادر والرخص</b>
+    <ul><li><b>#40 Cartoon Mayor</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/cartoon-people' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/cartoon-people</a></li><li><b>#41 Cartoon Chef</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/cartoon-people' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/cartoon-people</a></li><li><b>#42 Cartoon Grandma</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/cartoon-people' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/cartoon-people</a></li><li><b>#43 Cartoon Schoolgirl</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/cartoon-people' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/cartoon-people</a></li><li><b>#44 Cartoon Doctor</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/cartoon-people' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/cartoon-people</a></li><li><b>#45 Cartoon Painter</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/cartoon-people' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/cartoon-people</a></li><li><b>#46 Cartoon Cyclops</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/monsters' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/monsters</a></li><li><b>#47 Cartoon Yeti</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/monsters' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/monsters</a></li><li><b>#48 SousChef (Gobkit)</b> — Gobkit — CC0 1.0 — <a href='https://gobkit.com/freebies' target='_blank' rel='noopener'>https://gobkit.com/freebies</a></li><li><b>#49 Cartoon Girl in Hijab (Mint)</b> — Mint — CC0 1.0 — <a href='https://mint.gg/free-3d-models/cartoon-girl-in-hijab' target='_blank' rel='noopener'>https://mint.gg/free-3d-models/cartoon-girl-in-hijab</a></li><li><b>#50 Man in Hoodie</b> — vinish.dev — CC BY 4.0 — <a href='https://vinish.dev/free-3d-models/casual-people' target='_blank' rel='noopener'>https://vinish.dev/free-3d-models/casual-people</a></li><li><b>#51 Extinguisher Operator (Gobkit)</b> — Gobkit — CC0 1.0 — <a href='https://gobkit.com/freebies' target='_blank' rel='noopener'>https://gobkit.com/freebies</a></li></ul>
+    <div style='margin-top:8px;font-size:13px;color:#9aa7b8'>لرخص CC BY 4.0 لازم ذكر المؤلف: «اسم الشخصية» by vinish.dev — https://vinish.dev/free-3d-models/ — CC BY 4.0. تفاصيل كل واحدة بـ CREDITS.md.</div>
+  </div>
+
+  <div class='box'>
+    <b>المنصّات اللي انفحصت وشو طلع منها</b>
+    <ul>
+      <li><b>vinish.dev</b> — الشخصيات الكرتونية (Cartoon People 12، Monsters 12، Casual People 12، Workers 12) — CC BY 4.0، روابط GLB مباشرة، بلا حساب — أحسن جودة لقيتها.</li>
+      <li><b>gobkit.com</b> — ٤٥٣ مجسم CC0، ٤١٢ منهم بريج وأنيميشن — تنزيل مباشر بلا حساب — Low-Poly (أقل تفصيل).</li>
+      <li><b>mint.gg</b> — ١١٨ شخصية كرتونية CC0 بدون تسجيل — بس ساكنة (بلا ريج/أنيميشن).</li>
+      <li><b>Poly Pizza</b> — CC0/CC BY، بس التنزيل بدّه تسجيل دخول.</li>
+      <li><b>Cults3D / MyMiniFactory / Thangs</b> — ملفات طباعة 3D (STL) ساكنة مو شخصيات متحركة، ورخصها كثير منها NC.</li>
+      <li><b>Open3DModel</b> — رخصته «Personal or Education» (ممنوعة تجارياً) وملفات Maya قديمة.</li>
+      <li><b>Free3D / CGTrader free / Clara.io / BlenderKit</b> — بدّها حساب أو رخصة استخدام شخصي، مو CC.</li>
+      <li><b>مرايا Sketchfab</b> — مش قانونية، ما استعملتها.</li>
+    </ul>
+  </div>
+
+  <footer>المعرض: https://samskatim-dev.github.io/chars/chars3/ · البيانات بـ <a href='data.json'>data.json</a> · الشيت: <a href='sheet.jpg'>sheet.jpg</a> · تجهيز: نامي — ٢٧/١٢/٢٠٢٦.</footer>
+</div>
+
+<script src='../chars2/lib/three.min.js'></script>
+<script src='../chars2/lib/GLTFLoader.js'></script>
+<script src='../chars2/lib/OrbitControls.js'></script>
+<script>
+var MODELS = [{"n": 40, "file": "models/40.glb", "img": "img/40.jpg", "title": "Cartoon Mayor", "ar": "عمدة كرتوني بقبعة سوداء طويلة وسترة خمرية وربطة عنق ومحفظة ذهبية", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 53840, "anims": 3, "size": "1.64 MB", "pref": ["Idle", "Walk", "Run"], "src": "https://vinish.dev/free-3d-models/cartoon-people", "catlabel": "كرتوني", "note": "رأس كبير وعيون كبيرة؛ ٣ أنيميشن (Idle, Walk, Run) على هيكل ١٧ عظمة.", "pick": true}, {"n": 41, "file": "models/41.glb", "img": "img/41.jpg", "title": "Cartoon Chef", "ar": "شيف كرتوني بقبعة بيضاء ومنشفة حمرا ومغرفة خشب", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 62496, "anims": 3, "size": "1.92 MB", "pref": ["Idle", "Walk", "Run"], "src": "https://vinish.dev/free-3d-models/cartoon-people", "catlabel": "كرتوني", "note": "٦٢ ألف مثلث — أعلى دقة بالمجموعة؛ ٣ أنيميشن.", "pick": true}, {"n": 42, "file": "models/42.glb", "img": "img/42.jpg", "title": "Cartoon Grandma", "ar": "جدة كرتونية بشعر أبيض ونظارات ذهبية وكارديجان وعصاية", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 62156, "anims": 3, "size": "1.88 MB", "pref": ["Idle", "Walk", "Run"], "src": "https://vinish.dev/free-3d-models/cartoon-people", "catlabel": "كرتوني", "note": "شخصية عائلية كرتونية؛ ٣ أنيميشن.", "pick": false}, {"n": 43, "file": "models/43.glb", "img": "img/43.jpg", "title": "Cartoon Schoolgirl", "ar": "بنت مدرسة كرتونية بضفيرتين ولباس أصفر وتنورة كحلية وحقيبة", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 56456, "anims": 3, "size": "1.81 MB", "pref": ["Idle", "Walk", "Run"], "src": "https://vinish.dev/free-3d-models/cartoon-people", "catlabel": "كرتوني", "note": "أصغر شخصية (١٫٠٥ م)؛ ٣ أنيميشن.", "pick": true}, {"n": 44, "file": "models/44.glb", "img": "img/44.jpg", "title": "Cartoon Doctor", "ar": "دكتورة كرتونية بمعطف أبيض وسماعة طبية ولويحة", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 55328, "anims": 3, "size": "1.76 MB", "pref": ["Idle", "Walk", "Run"], "src": "https://vinish.dev/free-3d-models/cartoon-people", "catlabel": "كرتوني", "note": "٣ أنيميشن (Idle, Walk, Run).", "pick": false}, {"n": 45, "file": "models/45.glb", "img": "img/45.jpg", "title": "Cartoon Painter", "ar": "رسام كرتوني بقبعة خمرية ولوحة ألوان وريشة", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 59748, "anims": 3, "size": "1.8 MB", "pref": ["Idle", "Walk", "Run"], "src": "https://vinish.dev/free-3d-models/cartoon-people", "catlabel": "كرتوني", "note": "٣ أنيميشن.", "pick": false}, {"n": 46, "file": "models/46.glb", "img": "img/46.jpg", "title": "Cartoon Cyclops", "ar": "سايكلوب — وحش بعين واحدة وقرن وعصا مسننة وتنورة فرو", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 73371, "anims": 6, "size": "3.55 MB", "pref": ["Idle", "Walk", "Run", "Attack", "Roar", "Die"], "src": "https://vinish.dev/free-3d-models/monsters", "catlabel": "وحش", "note": "٦ أنيميشن: Idle, Walk, Run, Attack, Roar, Die — ٧٣ ألف مثلث.", "pick": true}, {"n": 47, "file": "models/47.glb", "img": "img/47.jpg", "title": "Cartoon Yeti", "ar": "يتي بفرو أبيض طويل وقرنين وأنياب", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 124895, "anims": 6, "size": "6.72 MB", "pref": ["Idle", "Walk", "Run", "Attack", "Roar", "Die"], "src": "https://vinish.dev/free-3d-models/monsters", "catlabel": "وحش", "note": "١٢٥ ألف مثلث — الأعلى تفصيلاً؛ ٦ أنيميشن.", "pick": false}, {"n": 48, "file": "models/48.glb", "img": "img/48.jpg", "title": "SousChef (Gobkit)", "ar": "شيف مساعد Low-Poly — ٧ أنيميشن", "author": "Gobkit", "lic": "CC0 1.0", "tris": 2746, "anims": 7, "size": "0.51 MB", "pref": ["Idle", "Walk", "Run", "Attack"], "src": "https://gobkit.com/freebies", "catlabel": "كرتوني", "note": "CC0 بلا تسجيل دخول؛ ٧ أنيميشن.", "pick": false}, {"n": 49, "file": "models/49.glb", "img": "img/49.jpg", "title": "Cartoon Girl in Hijab (Mint)", "ar": "بنت كرتونية بحجاب وردي وفستان بنفسجي", "author": "Mint", "lic": "CC0 1.0", "tris": 19024, "anims": 0, "size": "1.43 MB", "pref": [], "src": "https://mint.gg/free-3d-models/cartoon-girl-in-hijab", "catlabel": "كرتوني", "note": "CC0؛ ١٩ ألف مثلث؛ ساكنة (بلا ريج).", "pick": false}, {"n": 50, "file": "models/50.glb", "img": "img/50.jpg", "title": "Man in Hoodie", "ar": "شاب بهودي رمادي — نسب طبيعية", "author": "vinish.dev", "lic": "CC BY 4.0", "tris": 16328, "anims": 3, "size": "1.2 MB", "pref": ["Idle", "Walk", "Run"], "src": "https://vinish.dev/free-3d-models/casual-people", "catlabel": "كرتوني", "note": "١٦ ألف مثلث؛ ٣ أنيميشن.", "pick": false}, {"n": 51, "file": "models/51.glb", "img": "img/51.jpg", "title": "Extinguisher Operator (Gobkit)", "ar": "عامل إطفاء Low-Poly — ٧ أنيميشن", "author": "Gobkit", "lic": "CC0 1.0", "tris": 5458, "anims": 7, "size": "0.8 MB", "pref": ["Idle", "Walk", "Run", "Attack"], "src": "https://gobkit.com/freebies", "catlabel": "كرتوني", "note": "CC0 بلا تسجيل دخول.", "pick": false}];
+
+var canvas = document.getElementById('c');
+var msgEl = document.getElementById('msg');
+var hudEl = document.getElementById('hud');
+var infoEl = document.getElementById('info');
+var statusEl = document.getElementById('status');
+var animSel = document.getElementById('animSel');
+var playBtn = document.getElementById('playBtn');
+var rotBtn = document.getElementById('rotBtn');
+var resetBtn = document.getElementById('resetBtn');
+var pickerEl = document.getElementById('picker');
+var renderer, scene, camera, controls, mixer, clock, modelRoot, current = -1;
+var playing = true, homePos = null, homeTarget = null, CLIPS = [];
+
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+
+function boot(){
+  renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x141a26);
+  camera = new THREE.PerspectiveCamera(36, 1, 0.01, 200);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.autoRotateSpeed = 1.6;
+  controls.minDistance = 0.3;
+  controls.maxDistance = 14;
+  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x2a2f3a, 0.85));
+  var key = new THREE.DirectionalLight(0xfff2dd, 2.2);
+  key.position.set(2.2, 4.2, 3.2);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.near = 0.5; key.shadow.camera.far = 20;
+  key.shadow.camera.left = -3; key.shadow.camera.right = 3;
+  key.shadow.camera.top = 4; key.shadow.camera.bottom = -1;
+  key.shadow.bias = -0.0005;
+  scene.add(key);
+  var rim = new THREE.DirectionalLight(0x8fb4ff, 0.7);
+  rim.position.set(-3, 2.2, -2.5);
+  scene.add(rim);
+  var floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity: 0.38}));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+  var grid = new THREE.GridHelper(30, 60, 0x33405a, 0x1f2838);
+  grid.position.y = 0.001;
+  scene.add(grid);
+  clock = new THREE.Clock();
+  onResize();
+  window.addEventListener('resize', onResize);
+  animate();
+  buildPicker();
+  buildGrid();
+  load(0);
+}
+
+function onResize(){
+  var r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(1, r.height);
+  camera.updateProjectionMatrix();
+}
+
+function buildPicker(){
+  pickerEl.innerHTML = '';
+  MODELS.forEach(function(m, i){
+    var b = document.createElement('button');
+    b.className = 'pick';
+    b.innerHTML = '<img loading="lazy" src="' + m.img + '" alt=""><span><b>' + esc(m.title) + '</b><small>' + esc(m.ar) + '</small></span>';
+    b.onclick = function(){ load(i); window.scrollTo({top:0, behavior:'smooth'}); };
+    pickerEl.appendChild(b);
+  });
+}
+
+function markPicker(i){
+  var els = pickerEl.querySelectorAll('.pick');
+  for (var j = 0; j < els.length; j++) els[j].classList.toggle('on', j === i);
+}
+
+function infoHtml(m){
+  return '<b>' + esc(m.title) + '</b> — ' + esc(m.ar) + '<div class="row">'
+    + '<span class="tag lic">' + esc(m.lic) + '</span>'
+    + '<span class="tag">' + m.tris.toLocaleString('en-US') + ' مثلث</span>'
+    + '<span class="tag">' + m.anims + ' أنيميشن</span>'
+    + '<span class="tag">' + esc(m.size) + '</span>'
+    + '<span class="tag">' + esc(m.author) + '</span></div>'
+    + '<div style="margin-top:8px"><a href="' + m.src + '" target="_blank" rel="noopener">المصدر والترخيص</a> · <a href="' + m.file + '" target="_blank" rel="noopener">تنزيل الـGLB</a></div>';
+}
+
+function buildGrid(){
+  var g = document.getElementById('grid');
+  g.innerHTML = '';
+  MODELS.forEach(function(m, i){
+    var c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = '<div class="thumb"><img loading="lazy" src="' + m.img + '" alt=""><div class="num">#' + m.n + '</div>'
+      + (m.pick ? '<div class="pickbadge">PICK</div>' : '') + '</div>'
+      + '<div class="cbody"><div class="title">' + esc(m.title) + '</div>'
+      + '<div class="ar">' + esc(m.ar) + '</div>'
+      + '<div class="byline">' + esc(m.author) + ' · ' + esc(m.catlabel) + '</div>'
+      + '<div class="tags"><span class="tag lic">' + esc(m.lic) + '</span>'
+      + '<span class="tag">' + m.tris.toLocaleString('en-US') + ' مثلث</span>'
+      + '<span class="tag">' + m.anims + ' أنيميشن</span>'
+      + '<span class="tag">' + esc(m.size) + '</span></div>'
+      + '<div class="note">' + esc(m.note) + '</div>'
+      + '<a class="open alt" href="#" data-i="' + i + '">شوفها تتحرك 3D</a>'
+      + '<a class="open" href="' + m.file + '" download>تنزيل الـGLB</a>'
+      + '<a class="open alt" href="' + m.src + '" target="_blank" rel="noopener">المصدر</a></div>';
+    c.querySelector('a[data-i]').onclick = function(e){ e.preventDefault(); load(i); window.scrollTo({top:0, behavior:'smooth'}); };
+    g.appendChild(c);
+  });
+}
+
+function playClip(idx){
+  if (!mixer) return;
+  var clip = CLIPS[parseInt(idx, 10)];
+  if (!clip) return;
+  mixer.stopAllAction();
+  var a = mixer.clipAction(clip);
+  a.reset();
+  a.play();
+  mixer.timeScale = playing ? 1 : 0;
+}
+
+function load(i){
+  var m = MODELS[i];
+  markPicker(i);
+  current = i;
+  if (mixer){ mixer.stopAllAction(); mixer = null; }
+  if (modelRoot){ scene.remove(modelRoot); modelRoot = null; }
+  CLIPS = [];
+  animSel.innerHTML = '';
+  msgEl.style.display = 'flex';
+  msgEl.textContent = 'عم حمّل: ' + m.title + ' …';
+  hudEl.textContent = m.title;
+  infoEl.innerHTML = infoHtml(m);
+  statusEl.textContent = '';
+  new THREE.GLTFLoader().load(m.file, function(gltf){
+    if (current !== i) return;
+    modelRoot = gltf.scene;
+    modelRoot.traverse(function(o){
+      if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
+    });
+    scene.add(modelRoot);
+    var box = new THREE.Box3().setFromObject(modelRoot);
+    var size = new THREE.Vector3(); box.getSize(size);
+    var h = Math.max(size.y, 0.01);
+    modelRoot.position.x -= (box.min.x + box.max.x) / 2;
+    modelRoot.position.z -= (box.min.z + box.max.z) / 2;
+    modelRoot.position.y -= box.min.y;
+    var box2 = new THREE.Box3().setFromObject(modelRoot);
+    var cy = (box2.min.y + box2.max.y) / 2;
+    var dist = Math.max(h, size.x * 0.5, size.z * 0.5) * 2.05;
+    homeTarget = new THREE.Vector3(0, cy, 0);
+    homePos = new THREE.Vector3(dist * 0.22, cy + h * 0.09, dist);
+    camera.position.copy(homePos);
+    controls.target.copy(homeTarget);
+    controls.update();
+    mixer = new THREE.AnimationMixer(modelRoot);
+    CLIPS = gltf.animations || [];
+    CLIPS.forEach(function(c, ci){
+      var o = document.createElement('option');
+      o.value = String(ci);
+      o.textContent = c.name + ' (' + c.duration.toFixed(1) + 'ث)';
+      animSel.appendChild(o);
+    });
+    if (CLIPS.length){
+      var pick = 0;
+      for (var w = 0; w < m.pref.length; w++){
+        var want = m.pref[w];
+        var f = -1;
+        for (var k = 0; k < CLIPS.length; k++){
+          if (CLIPS[k].name === want || CLIPS[k].name.toLowerCase() === want.toLowerCase()){ f = k; break; }
+        }
+        if (f >= 0){ pick = f; break; }
+      }
+      animSel.value = String(pick);
+      playClip(pick);
+      statusEl.textContent = CLIPS.length + ' أنيميشن';
+    } else {
+      animSel.innerHTML = '<option>بلا أنيميشن (مجسم ساكن)</option>';
+      statusEl.textContent = 'بلا أنيميشن — مجسم ساكن';
+      msgEl.style.display = 'none';
+    }
+  }, function(ev){
+    if (ev && ev.total) msgEl.textContent = 'عم حمّل: ' + Math.round(ev.loaded / ev.total * 100) + '%';
+  }, function(err){
+    if (current !== i) return;
+    console.error(err);
+    msgEl.style.display = 'flex';
+    msgEl.textContent = 'ما تحمّل الملف: ' + m.file;
+    statusEl.textContent = 'فشل التحميل';
+  });
+}
+
+animSel.addEventListener('change', function(){ playClip(animSel.value); });
+playBtn.onclick = function(){
+  playing = !playing;
+  playBtn.classList.toggle('on', !playing);
+  playBtn.textContent = playing ? 'إيقاف' : 'تشغيل';
+  if (mixer) mixer.timeScale = playing ? 1 : 0;
+};
+rotBtn.onclick = function(){
+  controls.autoRotate = !controls.autoRotate;
+  rotBtn.classList.toggle('on', controls.autoRotate);
+};
+resetBtn.onclick = function(){
+  if (homePos){ camera.position.copy(homePos); controls.target.copy(homeTarget); controls.update(); }
+};
+function animate(){
+  requestAnimationFrame(animate);
+  var dt = clock.getDelta();
+  if (mixer) mixer.update(dt);
+  if (controls) controls.update();
+  if (renderer) renderer.render(scene, camera);
+}
+boot();
+
+</script>
+</body>
+</html>

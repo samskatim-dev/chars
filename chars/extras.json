@@ -17,7 +17,7 @@
   "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
   "img": "img/31.jpg",
   "local": "img/31.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "المصدر على GitHub",
   "pick": true
  },
@@ -39,7 +39,7 @@
   "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
   "img": "img/32.jpg",
   "local": "img/32.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "المصدر على GitHub"
  },
  {
@@ -60,7 +60,7 @@
   "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
   "img": "img/33.jpg",
   "local": "img/33.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "المصدر على GitHub"
  },
  {
@@ -81,7 +81,7 @@
   "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
   "img": "img/34.jpg",
   "local": "img/34.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "المصدر على GitHub"
  },
  {
@@ -102,7 +102,7 @@
   "url": "https://app.cinevva.com/game-assets/free-3d-character-models",
   "img": "img/35.jpg",
   "local": "img/35.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "Cinevva (CC0)"
  },
  {
@@ -123,7 +123,7 @@
   "url": "https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive",
   "img": "img/36.jpg",
   "local": "img/36.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "three.js GitHub"
  },
  {
@@ -144,7 +144,7 @@
   "url": "https://quaternius.com/packs/knightcharacter.html",
   "img": "img/37.jpg",
   "local": "img/37.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "quaternius.com"
  },
  {
@@ -165,7 +165,7 @@
   "url": "https://app.cinevva.com/game-assets/free-3d-character-models",
   "img": "img/38.jpg",
   "local": "img/38.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "Cinevva (CC0)"
  },
  {
@@ -186,7 +186,7 @@
   "url": "https://app.cinevva.com/game-assets/free-3d-character-models",
   "img": "img/39.jpg",
   "local": "img/39.jpg",
-  "view": "/chars2/",
+  "view": "chars2/",
   "linklabel": "Cinevva (CC0)"
  }
 ]

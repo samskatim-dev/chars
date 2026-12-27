@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "note": "Download manifest for /chars3/ — 8 characters from vinish.dev (CC BY 4.0, direct GLB, no login). build.py fetches each GLB and renders img/<n>.jpg.",
+  "note": "Download manifest for /chars3/ — 8 characters from vinish.dev (CC BY 4.0, direct GLB, no login). build.py fetches each GLB and renders img/<n>.jpg; the sheet comes from the chars3-v1 release asset.",
   "items": [
     {"n": 40, "key": "mayor", "url": "https://vinish-models.pages.dev/cartoon-people/mayor.glb", "title": "Cartoon Mayor", "ar": "عمدة كرتوني كرشة كبيرة بقبعة سوداء وسترة خمرية وربطة عنق ومحفظة ذهبية", "author": "vinish.dev", "license": "CC BY 4.0", "licar": "CC BY 4.0 (ذكر المؤلف)", "licensetype": "ccby", "cat": "cartoon", "catlabel": "كرتوني", "source": "https://vinish.dev/free-3d-models/cartoon-people", "note": "رأس كبير وعيون كبيرة؛ ٣ أنيميشن (Idle, Walk, Run) على هيكل ١٧ عظمة.", "pick": true},
     {"n": 41, "key": "chef", "url": "https://vinish-models.pages.dev/cartoon-people/chef.glb", "title": "Cartoon Chef", "ar": "شيف كرتوني ببشتاية بيضاء وقبعة شيف ومنشفة حمرا ومغرفة خشب", "author": "vinish.dev", "license": "CC BY 4.0", "licar": "CC BY 4.0 (ذكر المؤلف)", "licensetype": "ccby", "cat": "cartoon", "catlabel": "كرتوني", "source": "https://vinish.dev/free-3d-models/cartoon-people", "note": "٦٢ ألف مثلث — أعلى دقة بالمجموعة؛ ٣ أنيميشن.", "pick": true},
